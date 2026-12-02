@@ -1327,6 +1327,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;op
 #grimoire p.gx-slip,#grimoire .gx-slip{text-shadow:none!important;color:var(--gx-wine)!important}
 #grimoire .folio-note{color:#bfe6de!important}
 #grimoire .shelf .st{color:#cfe9e3!important;opacity:.9}
+/* her shimmering star-plankton, glowing over the sky like light in the dark water */
+.bg .scene-glow{position:absolute;left:-8%;right:-8%;top:-6%;height:72%;width:116%;object-fit:cover;mix-blend-mode:screen;opacity:calc(.9 - var(--deep)*.5);
+  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 45%,#000 40%,transparent 80%);mask-image:radial-gradient(ellipse 70% 75% at 50% 45%,#000 40%,transparent 80%);filter:saturate(1.1) brightness(.9)}
+.bg .scene-sky{z-index:0}.bg .scene-deep{z-index:1}.bg .scene-shade{z-index:2}.bg .scene-glow{z-index:3}.bg .scene-bush{z-index:4}
+.bg .scene{z-index:1!important}.bg #cosmos{z-index:0!important}.bg #twinkle{z-index:2!important}.bg .vignette{z-index:3;position:absolute}
 img,svg,video{max-width:100%}
 html{overflow-x:hidden}
 .r-body,.gx-folio,.gx-opener{overflow-wrap:anywhere;word-break:normal}
@@ -1348,6 +1353,7 @@ html{overflow-x:hidden}
 <div class="bg">
   <div class="scene" aria-hidden="true">
     <img class="scene-sky" src="assets/scene/moon-sea.jpg" alt="">
+    <video class="scene-glow" src="assets/scene/sparkle.mp4" poster="assets/scene/sparkle.jpg" muted loop playsinline autoplay preload="auto"></video>
     <video class="scene-deep" src="assets/scene/underwater.mp4" poster="assets/scene/underwater.jpg" muted loop playsinline preload="metadata"></video>
     <div class="scene-shade"></div>
     <div class="scene-bush"></div>
@@ -2161,7 +2167,7 @@ if(document.readyState!=='loading'){rbtrUpdateFab();rbtrUpdateHallFab();}else do
 </script>
 <script>
 /* the deeper you read, the further below the surface */
-(function(){const sc=document.querySelector('.bg .scene'),v=document.querySelector('.bg .scene-deep');if(!sc||!v)return;let on=false,tk=false;
+(function(){const sc=document.querySelector('.bg .scene'),v=document.querySelector('.bg .scene-deep'),gl=document.querySelector('.bg .scene-glow');if(!sc||!v)return;if(gl){gl.muted=true;gl.play().catch(()=>{});}let on=false,tk=false;
 function upd(){tk=false;const y=window.scrollY||0,H=innerHeight;let d=(y-.5*H)/(1.4*H);d=Math.max(0,Math.min(1,d))*.85;sc.style.setProperty('--deep',d.toFixed(3));
  if(d>.02&&!on){on=true;v.play().catch(()=>{});}else if(d<=.02&&on){on=false;v.pause();}}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
