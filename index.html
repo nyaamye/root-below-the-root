@@ -1311,6 +1311,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;op
 .orn,#reader .orn{color:#a9e2d8!important}
 #gate figcaption,#gate .flagfig span{color:#e6f6f1!important}
 .gx-margin::before{color:#f7d9e6}
+/* ✦ THE SCENE — her moon over the sea; scroll down and you sink below the surface; bush at the shoreline ✦ */
+.bg .scene{position:absolute;inset:0;z-index:0;--deep:0}
+.bg .scene-sky,.bg .scene-deep{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg .scene-sky{object-position:50% 38%;filter:saturate(.9) contrast(1.05)}
+.bg .scene-deep{opacity:var(--deep);filter:saturate(.85) brightness(.62) contrast(1.05);transition:opacity .5s linear}
+.bg .scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,4,10,.55),rgba(3,4,10,.15) 30%,rgba(3,4,10,.2) 70%,rgba(3,4,10,.6))}
+.bg .scene-bush{position:absolute;left:0;right:0;bottom:0;height:24vh;min-height:150px;background:url(assets/scene/bush.jpg) center bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to top,#000 45%,transparent);mask-image:linear-gradient(to top,#000 45%,transparent);opacity:calc(.95 - var(--deep));transition:opacity .5s}
+.bg .wash{display:none!important}
+.bg .mist{opacity:.18!important}
+.bg #cosmos{opacity:.35}
+.moon{display:none!important}
+@media(min-width:900px){.bg .scene-bush{height:20vh}}
 img,svg,video{max-width:100%}
 html{overflow-x:hidden}
 .r-body,.gx-folio,.gx-opener{overflow-wrap:anywhere;word-break:normal}
@@ -1330,6 +1343,12 @@ html{overflow-x:hidden}
 <button id="rbtr-hall-fab" onclick="toLibrary()" aria-label="Return to the Hall" title="Return to the Hall">❧</button>
 
 <div class="bg">
+  <div class="scene" aria-hidden="true">
+    <img class="scene-sky" src="assets/scene/moon-sea.jpg" alt="">
+    <video class="scene-deep" src="assets/scene/underwater.mp4" poster="assets/scene/underwater.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="scene-shade"></div>
+    <div class="scene-bush"></div>
+  </div>
   <div class="wash"></div>
   <div class="plaid"></div>
   <div class="grain"></div>
@@ -2136,6 +2155,13 @@ async function rbtrSaveEdit(){
 }
 
 if(document.readyState!=='loading'){rbtrUpdateFab();rbtrUpdateHallFab();}else document.addEventListener('DOMContentLoaded',()=>{rbtrUpdateFab();rbtrUpdateHallFab();});
+</script>
+<script>
+/* the deeper you read, the further below the surface */
+(function(){const sc=document.querySelector('.bg .scene'),v=document.querySelector('.bg .scene-deep');if(!sc||!v)return;let on=false,tk=false;
+function upd(){tk=false;const y=window.scrollY||0,H=innerHeight;let d=(y-.5*H)/(1.4*H);d=Math.max(0,Math.min(1,d))*.85;sc.style.setProperty('--deep',d.toFixed(3));
+ if(d>.02&&!on){on=true;v.play().catch(()=>{});}else if(d<=.02&&on){on=false;v.pause();}}
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
