@@ -2263,13 +2263,18 @@ window.nyaBg=function(){};
     let layer=sec.querySelector(':scope > .nya-stickers'); if(layer)layer.remove();
     layer=document.createElement('div'); layer.className='nya-stickers'; layer.setAttribute('aria-hidden','true');
     sec.prepend(layer);
-    const H=Math.max(sec.scrollHeight,window.innerHeight), R=rnd(hash(v)), gap=v==='gate'?260:420;
-    let y=v==='gate'?40:120, side=0, i=Math.floor(R()*P.length);
-    while(y<H-80){
-      const im=document.createElement('img'); im.src='assets/deco/'+P[i%P.length]+'.webp'; im.alt=''; im.loading='lazy';
+    const H=Math.max(sec.scrollHeight,window.innerHeight), R=rnd(hash(v));
+    const fixed=v==='gate'?['pearl_oyster','bottle']:[];
+    const pool=P.filter(n=>!fixed.includes(n));
+    for(let j=pool.length-1;j>0;j--){const q=Math.floor(R()*(j+1));[pool[j],pool[q]]=[pool[q],pool[j]];}
+    const minGap=v==='gate'?200:380, n=Math.min(pool.length,Math.max(1,Math.floor((H-120)/minGap)));
+    const step=(H-120)/n; let side=0;
+    for(let k=0;k<n;k++){
+      const y=60+k*step+R()*step*0.3;
+      const im=document.createElement('img'); im.src='assets/deco/'+pool[k]+'.webp'; im.alt=''; im.loading='lazy';
       const w=Math.round((v==='gate'?78:64)+R()*52), left=side%2===0;
       im.style.cssText='top:'+Math.round(y)+'px;width:'+w+'px;'+(left?'left:'+Math.round(-w*0.42+R()*10)+'px':'right:'+Math.round(-w*0.42+R()*10)+'px')+';--r:'+Math.round(R()*36-18)+'deg;animation-delay:-'+(R()*8).toFixed(1)+'s;animation-duration:'+(7+R()*5).toFixed(1)+'s';
-      layer.appendChild(im); y+=gap*(0.7+R()*0.6); side++; i+=1+Math.floor(R()*3);
+      layer.appendChild(im); side++;
     }
   };
   const _show=window.show;
