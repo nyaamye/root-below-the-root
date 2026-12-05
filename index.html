@@ -1477,6 +1477,8 @@ body.nya-has-scene .bg .scene-shade{opacity:.25!important}
 
 :is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky[data-neb="roots"]{filter:brightness(.68) saturate(1.05) contrast(1.05)!important}
 :is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky[data-neb="sand"]{filter:brightness(.45) saturate(1.05)!important}
+
+:is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky[data-neb="ceiba"]{filter:brightness(.42) saturate(.55) sepia(.25) contrast(1.1)!important;object-position:50% 62%!important}
 </style>
 </head>
 <body class="rbtr-threshold">
@@ -1493,7 +1495,7 @@ body.nya-has-scene .bg .scene-shade{opacity:.25!important}
 
 <div class="bg">
   <div class="scene" aria-hidden="true">
-    <img class="scene-sky" src="assets/scene/roots.jpg" data-kind="collage" data-neb="roots" alt="">
+    <img class="scene-sky" src="assets/scene/ceiba.jpg" data-kind="collage" data-neb="ceiba" alt="">
     
     
     <div class="scene-shade"></div>
@@ -2317,7 +2319,7 @@ window.nyaBg=function(){};
     layer=document.createElement('div'); layer.className='nya-stickers'; layer.setAttribute('aria-hidden','true');
     sec.prepend(layer);
     const H=Math.max(sec.scrollHeight,window.innerHeight), R=rnd(hash(v));
-    if(v==='gate'){
+    if(v==='gate'){ return; /* the tree is the decoration — no stickers on the front */
       layer.style.setProperty('--glow',GLOW.gate);
       const W=window.innerWidth, wide=W>=900, margin=Math.max(0,(W-760)/2);
       const pick=wide?[['purple_lily','r',.16,150],['birdcage','l',.3,150],['moon_mobile','r',.52,120],['silver_spiral','l',.62,100],['melting_candles','r',.8,115],['hourglass','l',.9,95]]
@@ -2353,14 +2355,14 @@ window.nyaBg=function(){};
 </script>
 <script>
 (function(){
-  const NEB={gate:'roots',library:'neb_violet',contents:'neb_violet',reader:'neb_violet',almanac:'neb_rainbow',beneath:'sand'};
+  const NEB={gate:'ceiba',library:'neb_violet',contents:'neb_violet',reader:'neb_violet',almanac:'neb_rainbow',beneath:'sand'};
   function pick(v){const im=document.querySelector('.bg .scene-sky');if(!im)return;
     if(!v){const a=document.querySelector('.view.active');v=a?a.id:'gate';}
     const n=NEB[v]||'neb_blue',land=window.innerWidth>window.innerHeight*1.05,file=(n==='roots'||n==='sand')&&land?n+'_wide':n,want='assets/scene/'+file+'.jpg';
     if(im.getAttribute('src')===want)return;
     im.style.opacity='0';setTimeout(()=>{im.onload=()=>{im.style.opacity='1';};im.setAttribute('src',want);im.dataset.neb=n;},450);}
   window.addEventListener('resize',()=>pick());
-  [ 'roots','neb_violet','neb_blue'].forEach(n=>{const p=new Image();p.src='assets/scene/'+n+'.jpg';});
+  [ 'ceiba','neb_violet','neb_blue'].forEach(n=>{const p=new Image();p.src='assets/scene/'+n+'.jpg';});
   pick();
   const _sh=window.show;if(typeof _sh==='function'){window.show=function(v){_sh.apply(this,arguments);pick(v);};}
 })();
