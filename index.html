@@ -2356,7 +2356,7 @@ window.nyaBg=function(){};
   const shade=host.querySelector('.scene-shade');
   const cv=document.createElement('canvas'); cv.className='nya-scene'; cv.setAttribute('aria-hidden','true');
   host.insertBefore(cv,shade); const g=cv.getContext('2d');
-  const THEME={gate:'sea',almanac:'nebula'};
+  const THEME={}; /* code-drawn scenes retired 2026-12-05 — she didn't like them; kept inert */
   let cur=null;
   function rnd(seed){let t=seed>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
   function stars(R,W,H,n,maxY,big){
