@@ -1455,11 +1455,15 @@ body:has(.bg .scene-sky[data-kind="collage"]) .bg .scene-shade{opacity:.55!impor
 #gate .gate-corner.tl{left:0;top:0;width:clamp(110px,24vw,230px)}
 #gate .gate-corner.br{right:0;bottom:0;width:clamp(120px,26vw,260px)}
 
-@media (min-width:1300px){:is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky{filter:brightness(.72) saturate(1.12) blur(1.3px)!important;transform:scale(1.02)}}
 
 .bg .nya-scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease;z-index:1;pointer-events:none}
 .bg .nya-scene.on{opacity:1}
 body.nya-has-scene .bg .scene-shade{opacity:.25!important}
+
+:is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky{transition:opacity .45s ease!important;object-fit:cover!important;object-position:50% 45%!important}
+:is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky[data-neb="neb_rainbow"]{filter:brightness(.6) saturate(1.05)!important}
+:is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky[data-neb="neb_blue"]{filter:brightness(.78) saturate(1.05)!important}
+:is(body,#nya-x#nya-y.nya-z.nya-w.nya-v) .bg .scene-sky[data-neb="neb_violet"]{filter:brightness(1) saturate(1.1)!important}
 </style>
 </head>
 <body class="rbtr-threshold">
@@ -1476,7 +1480,7 @@ body.nya-has-scene .bg .scene-shade{opacity:.25!important}
 
 <div class="bg">
   <div class="scene" aria-hidden="true">
-    <img class="scene-sky" src="assets/scene/bg_wing.jpg" data-kind="collage" alt="">
+    <img class="scene-sky" src="assets/scene/neb_rainbow.jpg" data-kind="collage" data-neb="neb_rainbow" alt="">
     
     
     <div class="scene-shade"></div>
@@ -2343,10 +2347,15 @@ window.nyaBg=function(){};
 </script>
 <script>
 (function(){
-  function pick(){const im=document.querySelector('.bg .scene-sky');if(!im)return;
-    const want=window.innerWidth>window.innerHeight*1.05?'assets/scene/bg_wing_wide.jpg':'assets/scene/bg_wing.jpg';
-    if(im.getAttribute('src')!==want)im.setAttribute('src',want);}
-  pick();window.addEventListener('resize',pick);
+  const NEB={gate:'neb_rainbow',library:'neb_violet',contents:'neb_violet',reader:'neb_violet'};
+  function pick(v){const im=document.querySelector('.bg .scene-sky');if(!im)return;
+    if(!v){const a=document.querySelector('.view.active');v=a?a.id:'gate';}
+    const n=NEB[v]||'neb_blue',want='assets/scene/'+n+'.jpg';
+    if(im.getAttribute('src')===want)return;
+    im.style.opacity='0';setTimeout(()=>{im.onload=()=>{im.style.opacity='1';};im.setAttribute('src',want);im.dataset.neb=n;},450);}
+  [ 'neb_rainbow','neb_violet','neb_blue'].forEach(n=>{const p=new Image();p.src='assets/scene/'+n+'.jpg';});
+  pick();
+  const _sh=window.show;if(typeof _sh==='function'){window.show=function(v){_sh.apply(this,arguments);pick(v);};}
 })();
 </script>
 <script>
