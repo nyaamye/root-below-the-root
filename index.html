@@ -2355,14 +2355,14 @@ window.nyaBg=function(){};
 </script>
 <script>
 (function(){
-  const NEB={gate:'ceiba',library:'neb_violet',contents:'neb_violet',reader:'neb_violet',almanac:'neb_rainbow',beneath:'sand'};
+  const NEB={}; /* the tree everywhere */
   function pick(v){const im=document.querySelector('.bg .scene-sky');if(!im)return;
     if(!v){const a=document.querySelector('.view.active');v=a?a.id:'gate';}
-    const n=NEB[v]||'neb_blue',land=window.innerWidth>window.innerHeight*1.05,file=(n==='roots'||n==='sand')&&land?n+'_wide':n,want='assets/scene/'+file+'.jpg';
+    const n=NEB[v]||'ceiba',land=window.innerWidth>window.innerHeight*1.05,file=(n==='roots'||n==='sand')&&land?n+'_wide':n,want='assets/scene/'+file+'.jpg';
     if(im.getAttribute('src')===want)return;
     im.style.opacity='0';setTimeout(()=>{im.onload=()=>{im.style.opacity='1';};im.setAttribute('src',want);im.dataset.neb=n;},450);}
   window.addEventListener('resize',()=>pick());
-  [ 'ceiba','neb_violet','neb_blue'].forEach(n=>{const p=new Image();p.src='assets/scene/'+n+'.jpg';});
+  [ 'ceiba'].forEach(n=>{const p=new Image();p.src='assets/scene/'+n+'.jpg';});
   pick();
   const _sh=window.show;if(typeof _sh==='function'){window.show=function(v){_sh.apply(this,arguments);pick(v);};}
 })();
